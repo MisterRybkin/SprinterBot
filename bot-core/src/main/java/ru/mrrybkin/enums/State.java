@@ -1,0 +1,25 @@
+package ru.mrrybkin.enums;
+
+/** Состояния бота */
+public enum State {
+    START,
+    CREATE_SPRINT,
+    SHOW_ACTIVE_SPRINT,
+    SHOW_ALL_SPRINT,
+    DELETE_SPRINT,
+    CHANGE_SPRINT,
+    CHANGE_DATE_SPRINT,
+
+    // State for GOAL
+    CREATE_GOAL_SPRINT,
+    CHANGE_GOAL_SPRINT,
+    CHANGE_GOAL_NUMBER_POINTS_ALL,
+    CHANGE_GOAL_NUMBER_POINTS_RECEIVED,
+    CHANGE_GOAL_TEXT,
+    SHOW_ALL_GOAL,
+    DELETE_GOAL,
+
+    SAVE_SESSION,
+    ERROR,
+    ;
+}

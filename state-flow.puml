@@ -1,0 +1,107 @@
+
+@startuml
+hide empty description
+top to bottom direction
+
+title Sprint state-flow
+
+[*] --> START
+
+state "START" as START : главное меню
+
+START --> ACTIVE : выбрать "Активный спринт"
+START --> NEW : выбрать "Новый спринт"
+START --> ALL : выбрать "Все спринты"
+
+' ===== Ветвь: активный спринт =====
+state "SHOW_ACTIVE_SPRINT" as ACTIVE {
+    state start_active <<end>>
+    state end_active <<end>>
+    state "CHANGE_SPRINT" as CHANGE_ACTIVE_SPRINT
+      CHANGE_ACTIVE_SPRINT : меню изменения\nактивного спринта
+
+    state "DELETE_SPRINT" as DELETE_ACTIVE_SPRINT
+
+    start_active --> CHANGE_ACTIVE_SPRINT : изменить\nспринт
+
+    CHANGE_ACTIVE_SPRINT --> end_active : изменить цель/дату\nактивного спринта
+
+    DELETE_ACTIVE_SPRINT : удаление активного спринта
+    start_active --> DELETE_ACTIVE_SPRINT : удалить\nспринт
+    DELETE_ACTIVE_SPRINT --> [*] : назад\nв главное меню
+}
+ACTIVE : Действия над активным спринтом
+
+ACTIVE --> START : назад\nв главное меню
+ACTIVE --> CHANGE_DATE_SPRINT : изменить даты
+CHANGE_DATE_SPRINT --> CHANGE_GOAL_SPRINT : изменить цель
+CHANGE_GOAL_SPRINT --> ACTIVE : назад к активному\nспринту
+
+' ===== Ветвь: создание нового спринта =====
+state "CREATE_SPRINT" as NEW
+  NEW : создание\nнового спринта
+
+NEW --> CREATE_GOAL_SPRINT : Создать новую/nцель для спринта
+NEW --> START : назад\nв главное меню\nбез сохранения
+CREATE_GOAL_SPRINT --> SHOW_ALL_SPRINT_GOAL : Показать все цели\nспринта
+SHOW_ALL_SPRINT_GOAL --> CREATE_GOAL_SPRINT : Добавить новую цель спринта
+SHOW_ALL_SPRINT_GOAL --> CHANGE_GOAL_SPRINT : изменить выбранную цель\nспринта
+CHANGE_GOAL_SPRINT --> SHOW_ALL_SPRINT_GOAL : назад к списку целей\nспринта
+SHOW_ALL_SPRINT_GOAL --> SAVE_SESSION : сохранить сессию
+SAVE_SESSION --> START : назад в главное меню
+
+' ===== Ветвь: просмотр всех спринтов =====
+state "SHOW_ALL_SPRINTS" as ALL {
+    state start_all <<start>>
+    state end_all <<end>>
+    state "SHOW_SPRINT" as SHOW_SPRINT : просмотр спринта\n
+    state "DELETE_SPRINT" as DELETE_SPRINT
+        DELETE_SPRINT : удаление спринта
+    state "CHANGE_SPRINT" as CHANGE_SPRINT
+        CHANGE_SPRINT : меню изменения\nвыбранного спринта
+
+    start_all --> SHOW_SPRINT
+    SHOW_SPRINT --> CHANGE_SPRINT : изменить выбранный\nспринт
+    SHOW_SPRINT --> DELETE_SPRINT : удалить выбранный\nспринт
+    DELETE_SPRINT --> start_all : возврат к списку\nспринтов
+
+    CHANGE_SPRINT --> end_all : изменить даты
+    CHANGE_SPRINT --> end_all : изменить цели
+    end_all --> CHANGE_SPRINT
+}
+ALL : показать все спринты
+
+CHANGE_DATE_SPRINT --> CHANGE_GOAL_SPRINT : изменить цель
+ALL --> CHANGE_DATE_SPRINT : изменить даты
+CHANGE_GOAL_SPRINT --> ALL : назад к списку\nспринтов
+
+' ===== Общие состояния изменения дат и целей =====
+state "CHANGE_DATE_SPRINT" as CHANGE_DATE_SPRINT
+CHANGE_DATE_SPRINT : меню изменения дат
+CHANGE_DATE_SPRINT --> NEW : назад к созданию\nспринта
+
+state "CHANGE_GOAL_SPRINT" as CHANGE_GOAL_SPRINT {
+  CHANGE_GOAL_SPRINT : Меню изменения цели
+
+  state "CHANGE_GOAL_NUMBER_POINTS_ALL" as CHANGE_GOAL_NUMBER_POINTS_ALL
+  state "CHANGE_GOAL_NUMBER_POINTS_RECEIVED" as CHANGE_GOAL_NUMBER_POINTS_RECEIVED
+  state "CHANGE_GOAL_TEXT" as CHANGE_GOAL_TEXT
+  state "DELETE_GOAL" as DELETE_GOAL
+
+  [*] --> CHANGE_GOAL_NUMBER_POINTS_ALL : изменить план по очкам
+  [*] --> CHANGE_GOAL_NUMBER_POINTS_RECEIVED : изменить факт по очкам
+  [*] --> CHANGE_GOAL_TEXT : изменить текст
+  [*] --> DELETE_GOAL : удалить цель
+
+  CHANGE_GOAL_NUMBER_POINTS_ALL --> [*]
+  CHANGE_GOAL_NUMBER_POINTS_RECEIVED --> [*]
+  CHANGE_GOAL_TEXT --> [*]
+   DELETE_GOAL --> [*]
+}
+
+CHANGE_GOAL_SPRINT --> NEW : назад к созданию\nспринта
+CHANGE_GOAL_SPRINT --> ALL : назад к списку\nспринтов
+CHANGE_GOAL_SPRINT --> ACTIVE : назад к активному\nспринту
+
+@enduml
+

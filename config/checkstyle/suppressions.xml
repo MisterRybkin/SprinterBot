@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions SYSTEM "config/checkstyle/suppressions_1_2.dtd">
+<suppressions>
+    <suppress
+        checks=".*"
+        files="(target[/\\]generated-sources[/\\]).+java$"/>
+    <suppress
+            checks=".*"
+            files="(build[/\\]generated-sources[/\\]).+java$"/>
+    <suppress
+        checks="MissingJavadocMethod|JavadocMethod|MissingJavadocType"
+        files="(src[/\\]test[/\\]java[/\\]).+java$"/>
+</suppressions>

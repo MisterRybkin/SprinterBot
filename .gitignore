@@ -1,0 +1,26 @@
+# Maven
+/target/
+/out/
+/bin/
+
+# IntelliJ
+/.idea/
+/*.iml
+*.ipr
+*.iws
+
+/bot-api/target
+/bot-app/target
+/bot-core/target
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Others
+*.class

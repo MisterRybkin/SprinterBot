@@ -1,0 +1,13 @@
+bot:
+  token: ${BOT_TOKEN}
+  command:
+    prefix: "/"
+
+server:
+  port: 8080  # или любой свободный порт
+
+
+spring:
+  messages:
+    basename: messages, buttons, errors
+    encoding: UTF-8
