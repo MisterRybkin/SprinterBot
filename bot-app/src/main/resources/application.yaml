@@ -1,5 +1,6 @@
 bot:
   token: ${BOT_TOKEN}
+#  FIXME вынести токен в PROD и DEV секции. В PROD из .env в dev хардкодом и убрать dev из git
   command:
     prefix: "/"
 

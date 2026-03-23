@@ -20,8 +20,7 @@ public class MainKeyboardDtoGenerator extends AbstractKeyboardDtoGenerator {
         return List.of(
                 List.of(messageService.getMessage(START_SHOW_ACTIVE_SPRINT)),
                 List.of(
-                        messageService.getMessage(START_CREATE_SPRINT),
-                        messageService.getMessage(START_SHOW_ALL_SPRINT)),
+                        messageService.getMessage(START_CREATE_SPRINT)),
                 List.of(messageService.getMessage(RETURN_IN_MAIN)));
     }
 }

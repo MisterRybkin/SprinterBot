@@ -17,7 +17,7 @@ public class ShowAllSprintStateHandler extends BotStateHandler {
             Map.of(
                     Command.DELETE_SPRINT,
                     new Transition(state, State.DELETE_SPRINT),
-                    Command.RETURN,
+                    Command.START,
                     new Transition(state, State.START));
 
     @Override

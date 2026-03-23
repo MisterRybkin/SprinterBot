@@ -8,12 +8,23 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 services:
-  server:
-    build:
-      context: .
+  bot:
+#    build:
+#      context: .
+    restart: on-failure:3
     ports:
       - 8080:8080
+    env_file:
+      - .env
     container_name: sprinter-bot
+    image: mrrybkin/sprinter-bot-app:latest
+
+    # 🔹 ограничение памяти контейнера
+    mem_limit: 400m
+
+    # 🔹 ограничение JVM
+    environment:
+      - JAVA_OPTS=-Xmx300m -Xms128m
 
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to

@@ -24,9 +24,7 @@ public class StartStateHandler extends BotStateHandler {
                     Command.CREATE_SPRINT,
                     new Transition(STATE, State.CREATE_SPRINT),
                     Command.SHOW_ACTIVE_SPRINT,
-                    new Transition(STATE, State.SHOW_ACTIVE_SPRINT),
-                    Command.SHOW_ALL_SPRINT,
-                    new Transition(STATE, State.SHOW_ALL_SPRINT));
+                    new Transition(STATE, State.SHOW_ACTIVE_SPRINT));
 
     private final BotStateExecutable botStateExecutable;
 
