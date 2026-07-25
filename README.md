@@ -18,7 +18,7 @@
 
 * Java + Spring Boot
 * Docker
-* H2
+* PostgreSQL
 * Telegram Bot API
 * Maven
 * UML
